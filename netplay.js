@@ -277,8 +277,8 @@ class MPSession {
 			return;
 		}
 		GameRNG.reset(seed);
-		player_me = new Player(0, I18N.t("game.you"), meDeck);
-		player_op = new Player(1, I18N.t("game.opponent"), opDeck, true);
+		player_me = new Player(0, PlayerName.mine(), meDeck);
+		player_op = new Player(1, PlayerName.label(lobby.peerName), opDeck, true);
 		dm.elem.classList.add("hide");
 		game.startGame();
 	}

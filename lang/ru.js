@@ -26,6 +26,9 @@ I18N.register("ru", {
 		searchHintDefault: "Вас соединят со следующим игроком, который начнёт поиск.",
 		joinSubtitle: "Введите код друга",
 		joinButton: "Присоединиться",
+		nameLabel: "Ваше имя",
+		namePlaceholder: "Необязательно",
+		showOpponentName: "Показывать имя соперника",
 		// dynamic (lobby.js)
 		vsComputer: "против компьютера",
 		connecting: "Подключение к серверу",

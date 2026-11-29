@@ -26,6 +26,9 @@ I18N.register("en", {
 		searchHintDefault: "You'll be matched with the next player who searches.",
 		joinSubtitle: "Enter your friend's code",
 		joinButton: "Join Game",
+		nameLabel: "Your name",
+		namePlaceholder: "Optional",
+		showOpponentName: "Show your opponent's name",
 		// dynamic (lobby.js)
 		vsComputer: "vs Computer",
 		connecting: "Connecting to server",

@@ -40,8 +40,8 @@ class TokenBucket {
 
 const CHAT_MAX_CHARS = 120;
 
-// One visible line of at most CHAT_MAX_CHARS code points, or "" if nothing is left
-function sanitizeChatText(s) {
+// One visible line of at most max code points, or "" if nothing is left
+function sanitizeChatText(s, max = CHAT_MAX_CHARS) {
 	if (typeof s !== "string")
 		return "";
 	s = s.normalize("NFC")
@@ -54,8 +54,8 @@ function sanitizeChatText(s) {
 		.replace(/\s+/gu, " ")
 		.trim();
 	const chars = Array.from(s);
-	if (chars.length > CHAT_MAX_CHARS)
-		s = chars.slice(0, CHAT_MAX_CHARS).join("").trim();
+	if (chars.length > max)
+		s = chars.slice(0, max).join("").trim();
 	return s;
 }
 
@@ -431,7 +431,7 @@ var ChatLog = {
 		entry.dir = "auto"; // follows the label's script, so Arabic lines read right to left
 		const name = document.createElement("span");
 		name.className = "chat-entry-who";
-		name.textContent = I18N.t(who === "me" ? "game.you" : "game.opponent");
+		name.textContent = (who === "me" ? player_me : player_op).name;
 		const body = document.createElement("span");
 		body.className = "chat-entry-text";
 		body.dir = "auto";

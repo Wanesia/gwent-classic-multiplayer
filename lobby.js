@@ -36,6 +36,7 @@ class Lobby {
 		this.peerAfk = false; // opponent's client answers AFK pass requests
 		this.peerChatQuick = false; // opponent's chat settings
 		this.peerChatText = false;
+		this.peerName = ""; // the opponent's own name, "" if they gave none
 		this.sentChat = null; // our settings as the opponent last heard them
 		this.sentDeck = null; // our deck as the opponent last got it
 		this.issuedSeeds = new Set(); // every seed offered since the last match started
@@ -293,6 +294,7 @@ class Lobby {
 		this.peerAfk = false;
 		this.peerChatQuick = false;
 		this.peerChatText = false;
+		this.peerName = "";
 		this.sentChat = null;
 		Net.onMessage = m => this.routeLobby(m);
 		this.elem.classList.add("hide");
@@ -332,6 +334,7 @@ class Lobby {
 				this.peerAfk = m.afk === 1;
 				this.peerChatQuick = m.chatQuick === true;
 				this.peerChatText = m.chatText === true;
+				this.peerName = PlayerName.clean(m.name);
 				this.syncChatState();
 				this.remoteReady = true;
 				this.remoteCustomizing = false;
@@ -382,12 +385,16 @@ class Lobby {
 	}
 
 	// chat: 1 = we understand chat messages; chatQuick/chatText = our settings;
-	// afk: 1 = we answer AFK pass requests
+	// afk: 1 = we answer AFK pass requests; name: ours, left out if we have none
 	sendReady() {
 		this.sentChat = { quick: Settings.quickChat.isEnabled(), text: Settings.textChat.isEnabled() };
 		// Played as sent: another tab can change the deck builder while we wait
 		this.sentDeck = JSON.parse(dm.deckToJSON());
-		Net.send({ t: "lobby-ready", deck: this.sentDeck, chat: 1, afk: 1, chatQuick: this.sentChat.quick, chatText: this.sentChat.text });
+		const m = { t: "lobby-ready", deck: this.sentDeck, chat: 1, afk: 1, chatQuick: this.sentChat.quick, chatText: this.sentChat.text };
+		const name = PlayerName.own();
+		if (name)
+			m.name = name;
+		Net.send(m);
 	}
 
 	// Tells a chat-capable opponent about a toggle since our last lobby-ready
@@ -586,6 +593,52 @@ class Lobby {
 		this.showMenu();
 	}
 }
+
+// Optional player names, set on the vs Player screen. Kept in this browser and
+// sent to the opponent with lobby-ready; the server only passes them on. No
+// name shows as "You" or "Opponent", and the opponent's name can be switched off.
+var PlayerName = {
+	MAX_CHARS: 24,
+
+	init() {
+		this.input = document.getElementById("player-name");
+		this.input.placeholder = I18N.t("lobby.namePlaceholder");
+		this.input.value = Settings.playerName.get();
+		this.input.addEventListener("input", () => Settings.playerName.set(this.input.value));
+		// Saved as it will be sent: one line, trimmed, cut to length
+		this.input.addEventListener("change", () => {
+			this.input.value = this.own();
+			Settings.playerName.set(this.input.value);
+		});
+		this.input.addEventListener("keydown", e => {
+			if (e.key === "Enter")
+				this.input.blur();
+		});
+		this.showBox = document.getElementById("show-opponent-name");
+		this.showBox.checked = Settings.showOpponentName.isEnabled();
+		this.showBox.addEventListener("change", () => Settings.showOpponentName.setEnabled(this.showBox.checked));
+	},
+
+	// Same rules as chat text: the name comes from the other player
+	clean(s) {
+		return sanitizeChatText(s, this.MAX_CHARS);
+	},
+
+	own() {
+		return this.clean(Settings.playerName.get());
+	},
+
+	// What we are called on the board, in the chat, history and replays
+	mine(name = this.own()) {
+		return name || I18N.t("game.you");
+	},
+
+	// What the opponent is called there
+	label(name) {
+		return name && Settings.showOpponentName.isEnabled() ? name : I18N.t("game.opponent");
+	},
+};
+PlayerName.init();
 
 // Match found: sound, desktop notification and, while the player is away, a
 // flashing tab.

@@ -180,6 +180,11 @@ const MatchHistory = {
 			},
 			log: [], sums: [],
 		};
+		// Names as they were then; the opponent's is shown or not by the setting at the time
+		if (mp.active && PlayerName.own())
+			summary.meName = replay.meName = PlayerName.own();
+		if (mp.active && lobby.peerName)
+			summary.opName = replay.opName = lobby.peerName;
 		this.current = { summary, replay };
 		MatchLog.rec = replay;
 		this.persist();
@@ -376,7 +381,17 @@ const HistoryValidate = {
 			rounds.push({ me: r.me, op: r.op, w: r.w });
 		}
 		const ver = typeof m.ver === "string" && /^[0-9.]{0,20}$/.test(m.ver) ? m.ver : "";
-		return { id: m.id, ts: m.ts, ver, mode: m.mode, status: "done", result, me, op, rounds, fav: m.fav === true };
+		return this.withNames({ id: m.id, ts: m.ts, ver, mode: m.mode, status: "done", result, me, op, rounds, fav: m.fav === true }, m);
+	},
+
+	// Player names, cleaned like a received one; each left out if there's none
+	withNames(out, from) {
+		for (const k of ["meName", "opName"]) {
+			const name = PlayerName.clean(from[k]);
+			if (name)
+				out[k] = name;
+		}
+		return out;
 	},
 
 	deck(d) {
@@ -439,7 +454,7 @@ const HistoryValidate = {
 		}
 		if (!r.sums.every(h => typeof h === "string" && /^[0-9a-f]{1,8}$/.test(h)))
 			return null;
-		return { id: r.id, v: 1, rules: r.rules, seed: r.seed, online: r.online, localRole: r.localRole, aiRole: r.aiRole, decks, log, sums: r.sums.slice() };
+		return this.withNames({ id: r.id, v: 1, rules: r.rules, seed: r.seed, online: r.online, localRole: r.localRole, aiRole: r.aiRole, decks, log, sums: r.sums.slice() }, r);
 	},
 };
 
@@ -659,7 +674,7 @@ const HistoryUI = {
 		detail.append(el("span", "", time), el("span", "", I18N.t("history.mode." + m.mode)));
 		when.append(el("span", "hist-date", date), detail);
 
-		const side = s => {
+		const side = (s, player, who) => {
 			const wrap = el("div", "hist-side");
 			const leader = card_dict.find(c => c.row === "leader" && c.name === s.leader);
 			const thumb = el("div", "hist-thumb");
@@ -672,6 +687,12 @@ const HistoryUI = {
 				name,
 				el("span", "hist-faction", I18N.faction(s.faction, "name", factions[s.faction].name)),
 			);
+			if (player) {
+				const label = el("span", "hist-player hist-player-" + who, player);
+				label.dir = "auto";
+				this.tipOn(label, player);
+				names.prepend(label);
+			}
 			wrap.append(thumb, names);
 			return wrap;
 		};
@@ -704,7 +725,7 @@ const HistoryUI = {
 			tool("hist-watch", "play", "replay.watch", () => this.watch(m)),
 			tool("hist-download", "download", "replay.download", () => this.download(m)));
 
-		row.append(tools, result, when, side(m.me), el("span", "hist-vs", I18N.t("history.vs")), side(m.op), rounds);
+		row.append(tools, result, when, side(m.me, m.meName, "me"), el("span", "hist-vs", I18N.t("history.vs")), side(m.op, m.opName && Settings.showOpponentName.isEnabled() ? m.opName : null, "op"), rounds);
 		return row;
 	},
 

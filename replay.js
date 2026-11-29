@@ -114,7 +114,7 @@ const Replay = {
 		GameSpeed.factor = target ? 0 : this.factor();
 		GameRNG.reset(rec.seed);
 		const opRole = mp.otherRole(rec.localRole);
-		const names = rec.online ? [I18N.t("game.you"), I18N.t("game.opponent")] : [I18N.t("game.player1"), I18N.t("game.player2")];
+		const names = rec.online ? [PlayerName.mine(rec.meName), PlayerName.label(rec.opName)] : [I18N.t("game.player1"), I18N.t("game.player2")];
 		player_me = new Player(0, names[0], decks[rec.localRole]);
 		player_op = new Player(1, names[1], decks[opRole], rec.aiRole !== opRole);
 		player_me.controller = new ControllerRemote(player_me);

@@ -502,7 +502,7 @@ class Player {
 		this.reset();
 		
 		this.name = name;
-		document.getElementById("name-" + this.tag).innerHTML = name;
+		document.getElementById("name-" + this.tag).textContent = name; // can be the opponent's own name
 
 		document.getElementById("deck-name-" +this.tag).innerHTML = I18N.faction(deck.faction, "name", factions[deck.faction].name);
 		document.getElementById("stats-" + this.tag).getElementsByClassName("profile-img")[0].children[0].children[0];
@@ -1953,8 +1953,8 @@ class Game {
 		MatchHistory.finish(this.matchResult());
 		let endScreen = document.getElementById("end-screen");
 		let rows = endScreen.getElementsByTagName("tr");
-		rows[1].children[0].innerHTML = player_me.name;
-		rows[2].children[0].innerHTML = player_op.name;
+		rows[1].children[0].textContent = player_me.name;
+		rows[2].children[0].textContent = player_op.name;
 		
 		for (let i=1; i<4; ++i) {
 			let round = this.roundHistory[i-1];
@@ -4121,6 +4121,8 @@ class Settings
 	static matchNotify = new ToggleOption("gc-match-notify", false);
 	static quickChat = new ToggleOption("gc-quick-chat", true);
 	static textChat = new ToggleOption("gc-text-chat", true);
+	static playerName = new SavedString("gc-player-name", ""); // sent to online opponents, blank for none
+	static showOpponentName = new ToggleOption("gc-show-opponent-name", true);
 	static lastFaction = new SavedString("gc-last-faction", "realms"); 
 	static realmsDeck = new SavedDeck("gc-deck-realms", premade_deck[0], "realms");
 	static nilfgaardDeck = new SavedDeck("gc-deck-nilfgaard", premade_deck[2], "nilfgaard");

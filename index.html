@@ -576,6 +576,10 @@
 				<span class="mp-option-desc" data-i18n="lobby.joinDesc">Connect to a session</span>
 			</button>
 		</div>
+		<div class="lobby-names">
+			<label class="lobby-name"><span data-i18n="lobby.nameLabel">Your name</span><input id="player-name" maxlength="24" autocomplete="off" spellcheck="false" dir="auto" /></label>
+			<label class="lobby-alert"><input type="checkbox" id="show-opponent-name" /><span data-i18n="lobby.showOpponentName">Show your opponent's name</span></label>
+		</div>
 		<button class="mp-back lobby-back" data-target="lobby-mode"><span class="mp-back-icon"></span><span data-i18n="lobby.backToMenu">Back to Menu</span></button>
 	</div>
 	<div id="lobby-create" class="lobby-view hide">
@@ -746,6 +750,7 @@
 				<li>Online matches go through our server. It holds your IP address in memory only while needed to limit connections and prevent abuse, and doesn't save it.</li>
 				<li>Server error logs may include IP addresses and are deleted after 14 days.</li>
 				<li>Chat messages are passed straight to your opponent and are not saved.</li>
+				<li>If you enter a name, it's passed to your opponent the same way. Their game can keep it in their match history and replays. Leave the name empty to play without one.</li>
 				<li>The server counts games played (including against the computer) without your IP address or any other identifier.</li>
 			</ul>
 			<h4>Player counts</h4>
