@@ -321,7 +321,10 @@ I18N.register("ja", {
 		francesca_pureblood: { description: "デッキから激しい霜のカードを1枚選び、即座にプレイする。" },
 		francesca_hope: { description: "機動ユニットを戦力が最大になる正しい列に移動する（すでに最適な列にあるユニットは移動しない）。" },
 		crach_an_craite: { description: "両方の墓地のすべてのカードをそれぞれのデッキに混ぜ直す。" },
-		king_bran: { description: "ユニットは悪天候で戦力の半分しか失わない。" }
+		king_bran: { description: "ユニットは悪天候で戦力の半分しか失わない。" },
+		harald_an_craite: { description: "デッキからマードローメのカードを1枚選び、即座にプレイする。" },
+		arnjolf: { description: "戦場にある自分の絆ユニットを1体選び、その同名カードをデッキから1枚、即座にプレイする。" },
+		eist_tuirseach: { description: "デッキからスケリッジの嵐のカードを1枚選び、即座にプレイする。" }
 	},
 
 	history: {

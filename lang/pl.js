@@ -321,7 +321,10 @@ I18N.register("pl", {
 		francesca_pureblood: { description: "Wybierz kartę Trzaskający Mróz z talii i zagraj ją natychmiast." },
 		francesca_hope: { description: "Przenosi zwinne jednostki do prawidłowego rzędu, który maksymalizuje ich siłę (nie przenosi jednostek już w optymalnym rzędzie)." },
 		crach_an_craite: { description: "Wtasowuje wszystkie karty z cmentarzy obu graczy z powrotem do ich talii." },
-		king_bran: { description: "Jednostki tracą tylko połowę siły w złych warunkach pogodowych." }
+		king_bran: { description: "Jednostki tracą tylko połowę siły w złych warunkach pogodowych." },
+		harald_an_craite: { description: "Wybierz kartę Mardroeme z talii i zagraj ją natychmiast." },
+		arnjolf: { description: "Wybierz swoją jednostkę z Więzią na polu bitwy i natychmiast zagraj z talii kolejną jej kopię." },
+		eist_tuirseach: { description: "Wybierz kartę Skelligijski sztorm z talii i zagraj ją natychmiast." }
 	},
 
 	history: {

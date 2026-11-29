@@ -321,7 +321,10 @@ I18N.register("it", {
 		francesca_pureblood: { description: "Scegli una carta Gelo pungente dal mazzo e giocala immediatamente." },
 		francesca_hope: { description: "Sposta le unità agili nella riga corretta che ne massimizza la forza (non sposta le unità già nella riga ottimale)." },
 		crach_an_craite: { description: "Rimescola tutte le carte da entrambi i cimiteri nei rispettivi mazzi." },
-		king_bran: { description: "Le unità perdono solo metà della forza con il maltempo." }
+		king_bran: { description: "Le unità perdono solo metà della forza con il maltempo." },
+		harald_an_craite: { description: "Scegli una carta Mardroeme dal mazzo e giocala immediatamente." },
+		arnjolf: { description: "Scegli un'unità con Legame che hai sul campo di battaglia e gioca immediatamente un'altra sua copia dal mazzo." },
+		eist_tuirseach: { description: "Scegli una carta Tempesta delle Skellige dal mazzo e giocala immediatamente." }
 	},
 
 	history: {

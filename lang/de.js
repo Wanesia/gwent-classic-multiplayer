@@ -321,7 +321,10 @@ I18N.register("de", {
 		francesca_pureblood: { description: "Wähle eine Karte Klirrender Frost aus dem Deck und spiele sie sofort aus." },
 		francesca_hope: { description: "Verschiebt bewegliche Einheiten in die richtige Reihe, die ihre Stärke maximiert (verschiebt keine Einheiten, die bereits optimal stehen)." },
 		crach_an_craite: { description: "Mischt alle Karten von beiden Friedhöfen zurück in die jeweiligen Decks." },
-		king_bran: { description: "Einheiten verlieren bei schlechtem Wetter nur die halbe Stärke." }
+		king_bran: { description: "Einheiten verlieren bei schlechtem Wetter nur die halbe Stärke." },
+		harald_an_craite: { description: "Wähle eine Karte Mardroeme aus dem Deck und spiele sie sofort aus." },
+		arnjolf: { description: "Wähle eine Einheit mit Bindung auf deinem Feld und spiele sofort eine weitere Kopie davon aus dem Deck aus." },
+		eist_tuirseach: { description: "Wähle eine Karte Skellige-Sturm aus dem Deck und spiele sie sofort aus." }
 	},
 
 	history: {

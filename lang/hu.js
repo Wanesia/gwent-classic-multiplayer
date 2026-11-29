@@ -321,7 +321,10 @@ I18N.register("hu", {
 		francesca_pureblood: { description: "Válassz egy Csípős fagy kártyát a pakliból, és játszd ki azonnal." },
 		francesca_hope: { description: "A fürge egységeket a megfelelő sorba helyezi, amely maximalizálja az erejüket (nem mozgatja azokat, amelyek már az optimális sorban vannak)." },
 		crach_an_craite: { description: "Mindkét temető összes kártyáját visszakeveri a megfelelő pakliba." },
-		king_bran: { description: "Az egységek rossz időben csak az erejük felét veszítik el." }
+		king_bran: { description: "Az egységek rossz időben csak az erejük felét veszítik el." },
+		harald_an_craite: { description: "Válassz egy Mardroeme kártyát a pakliból, és játszd ki azonnal." },
+		arnjolf: { description: "Válassz egy Kötelék képességű egységet a csatatéren, és játszd ki azonnal egy újabb példányát a pakliból." },
+		eist_tuirseach: { description: "Válassz egy Skelligi vihar kártyát a pakliból, és játszd ki azonnal." }
 	},
 
 	history: {

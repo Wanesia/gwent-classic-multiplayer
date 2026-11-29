@@ -190,5 +190,8 @@ I18N.register("cs", {
 		"King Bran": "Král Bran",
 		"Schirru": "Schirrú",
 		"Roach": "Klepna",
+		"Harald an Craite - The Cripple": "Harald an Craite - Mrzák",
+		"Arnjolf - The Patricide": "Arnjolf - Otcovrah",
+		"Eist Tuirseach - King of Cintra": "Eist Tuirseach - Král Cintry",
 	}
 });

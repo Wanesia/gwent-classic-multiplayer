@@ -190,5 +190,8 @@ I18N.register("ja", {
 		"King Bran": "ブラン王",
 		"Schirru": "シーヒル",
 		"Roach": "ローチ",
+		"Harald an Craite - The Cripple": "ハラルド・アン・クライト - 跛行王",
+		"Arnjolf - The Patricide": "アーンヨルフ - 父殺し",
+		"Eist Tuirseach - King of Cintra": "エイスト・トゥアーセック - シントラ王",
 	}
 });

@@ -321,7 +321,10 @@ I18N.register("cs", {
 		francesca_pureblood: { description: "Vyberte kartu Krutý mráz z balíčku a okamžitě ji zahrajte." },
 		francesca_hope: { description: "Přesune hbité jednotky do správné řady, která maximalizuje jejich sílu (nepřesouvá jednotky, které už jsou v optimální řadě)." },
 		crach_an_craite: { description: "Zamíchá všechny karty z obou hřbitovů zpět do příslušných balíčků." },
-		king_bran: { description: "Jednotky ztrácejí za špatného počasí jen polovinu síly." }
+		king_bran: { description: "Jednotky ztrácejí za špatného počasí jen polovinu síly." },
+		harald_an_craite: { description: "Vyberte kartu Mardroeme z balíčku a okamžitě ji zahrajte." },
+		arnjolf: { description: "Vyberte jednotku se schopností Pouto, kterou máte na bojišti, a okamžitě zahrajte z balíčku další její kopii." },
+		eist_tuirseach: { description: "Vyberte kartu Skelligská bouře z balíčku a okamžitě ji zahrajte." }
 	},
 
 	history: {

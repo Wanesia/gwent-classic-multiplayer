@@ -321,7 +321,10 @@ I18N.register("fr", {
 		francesca_pureblood: { description: "Choisissez une carte Gel cinglant dans le deck et jouez-la immédiatement." },
 		francesca_hope: { description: "Déplace les unités agiles vers la rangée qui maximise leur force (ne déplace pas les unités déjà dans la rangée optimale)." },
 		crach_an_craite: { description: "Remélange toutes les cartes des deux cimetières dans leurs decks respectifs." },
-		king_bran: { description: "Les unités ne perdent que la moitié de leur force par mauvais temps." }
+		king_bran: { description: "Les unités ne perdent que la moitié de leur force par mauvais temps." },
+		harald_an_craite: { description: "Choisissez une carte Mardrome dans le deck et jouez-la immédiatement." },
+		arnjolf: { description: "Choisissez une unité avec Lien sur votre champ de bataille et jouez immédiatement un autre exemplaire de celle-ci depuis le deck." },
+		eist_tuirseach: { description: "Choisissez une carte Tempête de Skellige dans le deck et jouez-la immédiatement." }
 	},
 
 	history: {

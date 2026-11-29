@@ -190,5 +190,8 @@ I18N.register("ru", {
 		"King Bran": "Король Бран",
 		"Schirru": "Ширру",
 		"Roach": "Плотва",
+		"Harald an Craite - The Cripple": "Харальд ан Крайт - Калека",
+		"Arnjolf - The Patricide": "Арньольф - Отцеубийца",
+		"Eist Tuirseach - King of Cintra": "Эйст Турсеах - Король Цинтры",
 	}
 });

@@ -20,6 +20,7 @@ const SUITES = [
 	'e2e-redraw.js',       // redraw: cards sent back go under the deck, can't come straight back
 	'e2e-multiplayer.js',  // full online match, checksums, disconnect
 	'e2e-muster-online.js', // online muster resolves identically on both clients
+	'e2e-skellige-leaders.js', // Harald, Arnjolf and Eist: online on both clients, AI use, deck builder, translations
 	'e2e-quickmatch.js',   // find-opponent pairing, search screen, cancel
 	'e2e-presence.js',     // who's around: menu online count, someone waiting, instant match from the menu, heartbeat screens
 	'e2e-maintenance.js',  // restart notice: relay frame, presence, countdown banner, cancel (own relay on :8767)

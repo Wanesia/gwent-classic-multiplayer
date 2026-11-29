@@ -321,7 +321,10 @@ I18N.register("pt-BR", {
 		francesca_pureblood: { description: "Escolha uma carta Gelo Cortante do seu baralho e jogue-a imediatamente." },
 		francesca_hope: { description: "Move unidades ágeis para a fileira válida que maximiza sua força (não move unidades já na fileira ideal)." },
 		crach_an_craite: { description: "Embaralha todas as cartas do cemitério de cada jogador de volta em seus baralhos." },
-		king_bran: { description: "As unidades perdem apenas metade da Força em condições de clima ruim." }
+		king_bran: { description: "As unidades perdem apenas metade da Força em condições de clima ruim." },
+		harald_an_craite: { description: "Escolha uma carta Mardroeme do seu baralho e jogue-a imediatamente." },
+		arnjolf: { description: "Escolha uma unidade com Vínculo Estreito que você tenha no campo de batalha e jogue imediatamente outra cópia dela do seu baralho." },
+		eist_tuirseach: { description: "Escolha uma carta Tempestade de Skellige do seu baralho e jogue-a imediatamente." }
 	},
 
 	history: {

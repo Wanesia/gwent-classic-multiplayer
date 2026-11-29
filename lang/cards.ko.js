@@ -190,5 +190,8 @@ I18N.register("ko", {
 		"King Bran": "브랜 왕",
 		"Schirru": "시류",
 		"Roach": "로취",
+		"Harald an Craite - The Cripple": "하랄드 안 크라이트 - 절름발이",
+		"Arnjolf - The Patricide": "아른욜프 - 아비 살해자",
+		"Eist Tuirseach - King of Cintra": "에이스트 투어섹 - 신트라의 왕",
 	}
 });

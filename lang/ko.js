@@ -321,7 +321,10 @@ I18N.register("ko", {
 		francesca_pureblood: { description: "덱에서 살을 에는 서리 카드를 한 장 골라 즉시 냅니다." },
 		francesca_hope: { description: "기동 유닛을 전력이 최대가 되는 올바른 줄로 이동시킵니다(이미 최적의 줄에 있는 유닛은 이동하지 않습니다)." },
 		crach_an_craite: { description: "양쪽 묘지의 모든 카드를 각자의 덱으로 다시 섞어 넣습니다." },
-		king_bran: { description: "유닛은 나쁜 날씨에서 전력의 절반만 잃습니다." }
+		king_bran: { description: "유닛은 나쁜 날씨에서 전력의 절반만 잃습니다." },
+		harald_an_craite: { description: "덱에서 마드로엠므 카드를 한 장 골라 즉시 냅니다." },
+		arnjolf: { description: "전장에 있는 유대 유닛 하나를 골라, 덱에서 같은 유닛 한 장을 즉시 냅니다." },
+		eist_tuirseach: { description: "덱에서 스켈리게의 폭풍우 카드를 한 장 골라 즉시 냅니다." }
 	},
 
 	history: {

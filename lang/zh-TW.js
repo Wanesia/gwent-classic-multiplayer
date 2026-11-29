@@ -321,7 +321,10 @@ I18N.register("zh-TW", {
 		francesca_pureblood: { description: "從牌組中選擇一張刺骨嚴霜卡並立即打出。" },
 		francesca_hope: { description: "將靈活單位移動到使其戰力最大化的正確列（不移動已在最佳列的單位）。" },
 		crach_an_craite: { description: "將雙方墓地中的所有卡重新洗回各自的牌組。" },
-		king_bran: { description: "單位在惡劣天氣中只損失一半戰力。" }
+		king_bran: { description: "單位在惡劣天氣中只損失一半戰力。" },
+		harald_an_craite: { description: "從牌組中選擇一張瑪德羅彌卡並立即打出。" },
+		arnjolf: { description: "選擇你場上一個具有緊密聯繫的單位，並立即從牌組中打出它的另一張複製。" },
+		eist_tuirseach: { description: "從牌組中選擇一張史凱利傑風暴卡並立即打出。" }
 	},
 
 	history: {

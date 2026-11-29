@@ -321,7 +321,10 @@ I18N.register("es", {
 		francesca_pureblood: { description: "Elige una carta Escarcha mordiente del mazo y juégala de inmediato." },
 		francesca_hope: { description: "Mueve las unidades ágiles a la fila correcta que maximiza su fuerza (no mueve las unidades que ya están en la fila óptima)." },
 		crach_an_craite: { description: "Rebaraja todas las cartas de ambos cementerios de vuelta a sus mazos." },
-		king_bran: { description: "Las unidades solo pierden la mitad de su fuerza con mal tiempo." }
+		king_bran: { description: "Las unidades solo pierden la mitad de su fuerza con mal tiempo." },
+		harald_an_craite: { description: "Elige una carta Mardroeme del mazo y juégala de inmediato." },
+		arnjolf: { description: "Elige una unidad con Vínculo que tengas en el campo de batalla y juega de inmediato otra copia de ella del mazo." },
+		eist_tuirseach: { description: "Elige una carta Tormenta de Skellige del mazo y juégala de inmediato." }
 	},
 
 	history: {

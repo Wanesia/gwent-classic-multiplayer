@@ -321,7 +321,10 @@ I18N.register("tr", {
 		francesca_pureblood: { description: "Desteden bir Sert Ayaz kartı seç ve hemen oyna." },
 		francesca_hope: { description: "Çevik birimleri güçlerini en üst düzeye çıkaran doğru sıraya taşır (zaten en uygun sırada olan birimleri taşımaz)." },
 		crach_an_craite: { description: "Her iki mezarlıktaki tüm kartları ilgili destelere geri karıştırır." },
-		king_bran: { description: "Birimler kötü havada güçlerinin yalnızca yarısını kaybeder." }
+		king_bran: { description: "Birimler kötü havada güçlerinin yalnızca yarısını kaybeder." },
+		harald_an_craite: { description: "Desteden bir Mardrom kartı seç ve hemen oyna." },
+		arnjolf: { description: "Savaş alanındaki Bağ yetenekli birimlerinden birini seç ve destenden bir kopyasını hemen oyna." },
+		eist_tuirseach: { description: "Desteden bir Skellige Fırtınası kartı seç ve hemen oyna." }
 	},
 
 	history: {

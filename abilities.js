@@ -544,5 +544,74 @@ var ability_dict = {
 	king_bran: {
 		description: "Units only lose half their Strength in bad weather conditions.",
 		placed: card => board.row.filter((c,i) => card.holder === player_me ^ i<3).forEach(r => r.effects.halfWeather = true)
+	},
+	harald_an_craite: {
+		description: "Pick a Mardroeme card from your deck and play it instantly.",
+		// The Mardroeme needs a row whose special slot is still free
+		usable: card => card.holder.deck.findCard(c => c.name === "Mardroeme") !== undefined && board.playerRows(card.holder).some(r => r.special === null),
+		activated: async card => {
+			const deck = card.holder.deck;
+			const mardroeme = deck.findCard(c => c.name === "Mardroeme");
+			const rows = board.playerRows(card.holder).filter(r => r.special === null);
+			let row;
+			if (card.holder.controller instanceof ControllerAI)
+				row = ability_dict["harald_an_craite"].helper(card).row ?? rows[0];
+			else if (rows.length === 1)
+				row = rows[0];
+			else // both clients fall back to the same row if the choice is cancelled
+				row = await ui.waitForRowSelection(mardroeme, card.holder) ?? rows[0];
+			await board.moveTo(mardroeme, row, deck);
+		},
+		weight: card => ability_dict["harald_an_craite"].helper(card).weight,
+		helper: card => {
+			const mardroeme = card.holder.deck.findCard(c => c.name === "Mardroeme");
+			let out = {row: undefined, weight: 0};
+			if (!mardroeme)
+				return out;
+			["close", "ranged"].map(name => board.getRow(card, name, card.holder))
+			.filter(r => r.special === null && r.cards.some(c => c.abilities.includes("berserker")))
+			.forEach(r => {
+				let w = card.holder.controller.weightMardroemeRow(mardroeme, r);
+				if (w > out.weight)
+					out = {row: r, weight: w};
+			});
+			return out;
+		}
+	},
+	arnjolf: {
+		description: "Choose a unit with Tight Bond you have on the battlefield. Play one more copy of it from your deck instantly.",
+		usable: card => card.holder.deck.findCard(ability_dict["arnjolf"].predicate(card)) !== undefined,
+		activated: async card => {
+			let deck = board.getRow(card, "deck", card.holder);
+			if (card.holder.controller instanceof ControllerAI) {
+				await ability_dict["arnjolf"].helper(card).card?.autoplay(card.holder.deck);
+			} else {
+				Carousel.curr?.cancel();
+				await ui.queueSyncedCarousel(card.holder, deck, 1, (c,i) => board.toRow(c.cards[i], deck), ability_dict["arnjolf"].predicate(card), true);
+			}
+		},
+		weight: card => ability_dict["arnjolf"].helper(card).weight,
+		// Matches deck cards named like a Tight Bond unit on the holder's side
+		predicate: card => {
+			let names = board.playerRows(card.holder).flatMap(r => r.cards).filter(c => c.isUnit() && c.abilities.includes("bond")).map(c => c.name);
+			return c => names.includes(c.name);
+		},
+		helper: card => {
+			let out = {card: undefined, weight: 0};
+			card.holder.deck.findCards(ability_dict["arnjolf"].predicate(card)).forEach(c => {
+				let row = board.getRow(c, c.row === "agile" ? "close" : c.row, card.holder);
+				let w = card.holder.controller.weightRowChangeTrue(c, row);
+				if (w > out.weight)
+					out = {card: c, weight: w};
+			});
+			return out;
+		}
+	},
+	eist_tuirseach: {
+		description: "Pick a Skellige Storm card from your deck and play it instantly.",
+		usable: card => card.holder.deck.findCard(c => c.name === "Skellige Storm") !== undefined,
+		activated: async card => await card.holder.deck.findCard(c => c.name === "Skellige Storm").autoplay(card.holder.deck),
+		// Skellige Storm is Torrential Rain and Impenetrable Fog at once
+		weight: (card, ai) => ai.weightWeatherFromDeck(card, "rain") + ai.weightWeatherFromDeck(card, "fog")
 	}
 };

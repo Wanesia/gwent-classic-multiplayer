@@ -190,5 +190,8 @@ I18N.register("ar", {
 		"King Bran": "اﻟﻤﻠﻚ (ﺑﺮان)",
 		"Schirru": "(ﺳﻜﯿﺮو)",
 		"Roach": "(روﺗﺶ)",
+		"Harald an Craite - The Cripple": "هارالد آن كرايت - الأعرج",
+		"Arnjolf - The Patricide": "أرنيولف - قاتل أبيه",
+		"Eist Tuirseach - King of Cintra": "إيست تويرسيتش - ملك سينترا",
 	}
 });

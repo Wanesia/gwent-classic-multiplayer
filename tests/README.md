@@ -29,6 +29,7 @@ node e2e-multiplayer.js                              # full online match, checks
 node e2e-maintenance.js                              # restart notice (make maintenance): players in a room, on the menu and in the deck builder see the countdown and our message, cancel, removed on restart (own relay on :8767)
 node e2e-presence.js                                 # who's around: online count and "someone is looking for an opponent" on the menu, click pairs at once
 node e2e-muster-online.js                            # online muster: same board, hand, deck order and checksums on both clients
+node e2e-skellige-leaders.js                         # Harald, Arnjolf, Eist: each leader online (same board on both clients), AI use, deck builder, translations
 node e2e-rematch.js                                  # post-match re-ready + mid-game exit
 node e2e-afk.js                                      # AFK turns: both players told, the waiting one passes the round for the AFK one
 node e2e-chat.js                                     # quick chat opt-in, opponent state, cooldown, picker, no desync

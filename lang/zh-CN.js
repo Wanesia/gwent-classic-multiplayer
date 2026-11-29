@@ -321,7 +321,10 @@ I18N.register("zh-CN", {
 		francesca_pureblood: { description: "从卡组中选择一张刺骨严霜卡并立即打出。" },
 		francesca_hope: { description: "将灵活单位移动到使其战力最大化的正确行（不移动已在最佳行的单位）。" },
 		crach_an_craite: { description: "将双方墓地中的所有卡重新洗回各自的卡组。" },
-		king_bran: { description: "单位在恶劣天气中只损失一半战力。" }
+		king_bran: { description: "单位在恶劣天气中只损失一半战力。" },
+		harald_an_craite: { description: "从卡组中选择一张致幻菌菇卡并立即打出。" },
+		arnjolf: { description: "选择你场上一个具有紧密联系的单位，并立即从卡组中打出它的另一张复制。" },
+		eist_tuirseach: { description: "从卡组中选择一张史凯利格风暴卡并立即打出。" }
 	},
 
 	history: {

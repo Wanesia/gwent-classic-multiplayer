@@ -216,5 +216,8 @@ var card_dict = JSON.parse(
 + ', { "name": "Schirru", "id": "", "deck": "scoiatael", "row": "siege", "strength": "8", "ability": "scorch_s", "filename": "schirru", "count": "1" }'
 + ', { "name": "Roach", "id": "", "deck": "neutral", "row": "close", "strength": "3", "ability": "", "filename": "roach", "count": "1" }'
 + ', { "name": "Ballista", "id": "", "deck": "realms", "row": "siege", "strength": "6", "ability": "", "filename": "ballista_1", "count": "1" }'
++ ', { "name": "Harald an Craite - The Cripple", "id": "", "deck": "skellige", "row": "leader", "strength": "", "ability": "harald_an_craite", "filename": "harald_an_craite", "count": "0" }'
++ ', { "name": "Arnjolf - The Patricide", "id": "", "deck": "skellige", "row": "leader", "strength": "", "ability": "arnjolf", "filename": "arnjolf", "count": "0" }'
++ ', { "name": "Eist Tuirseach - King of Cintra", "id": "", "deck": "skellige", "row": "leader", "strength": "", "ability": "eist_tuirseach", "filename": "eist_tuirseach", "count": "0" }'
 + ']'
 );
