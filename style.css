@@ -1530,6 +1530,18 @@ main { background-image: url('img/boardtest8.png'); }
 	background-color: rgba(10,10,10,.95);
 	z-index: 85;
 }
+/* On screens taller than 16:9 (16:10 laptops) carry the backdrop on below the
+   canvas, so there's no black band under it around the bottom icons. */
+#deck-customization::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 0;
+	width: 100%;
+	/* Only down to the viewport bottom, so the page doesn't grow and scroll. */
+	height: calc(100vh - 100%);
+	background-color: inherit;
+}
 
 #faction-title {
 	position: absolute;
