@@ -35,6 +35,7 @@ node e2e-afk.js                                      # AFK turns: both players t
 node e2e-chat.js                                     # quick chat opt-in, opponent state, cooldown, picker, no desync
 node e2e-text-chat.js                                # text chat: settings cog, log, sanitizing, mute, T shortcut, no desync
 node e2e-player-names.js                             # optional names: saved cleaned, shown as text on both boards, chat logs, history and replays; "You"/"Opponent" without one, names off hides the opponent's
+node e2e-player-pics.js                              # portraits: picker (default first, saved), both on the board, kept as readied, hidden with names, history/replays, cleared vs Computer, unknown ids ignored
 node e2e-music.js                                    # music panel: nothing from YouTube until play, volume saved, tracks, prev/next, seek
 node e2e-history.js                                  # match history: how each ending is recorded, the window, export/import, full storage
 node e2e-replay.js                                   # a bot plays matches, their recordings must replay to the same state; so must old recordings (fixtures/)

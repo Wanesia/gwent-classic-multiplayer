@@ -180,11 +180,14 @@ const MatchHistory = {
 			},
 			log: [], sums: [],
 		};
-		// Names as they were then; the opponent's is shown or not by the setting at the time
-		if (mp.active && PlayerName.own())
-			summary.meName = replay.meName = PlayerName.own();
-		if (mp.active && lobby.peerName)
-			summary.opName = replay.opName = lobby.peerName;
+		// Names and portraits as they were then; the opponent's are shown or not
+		// by the setting at the time
+		if (mp.active) {
+			const players = { meName: lobby.sentName, opName: lobby.peerName, mePic: lobby.sentPic, opPic: lobby.peerPic };
+			for (const k in players)
+				if (players[k])
+					summary[k] = replay[k] = players[k];
+		}
 		this.current = { summary, replay };
 		MatchLog.rec = replay;
 		this.persist();
@@ -381,15 +384,16 @@ const HistoryValidate = {
 			rounds.push({ me: r.me, op: r.op, w: r.w });
 		}
 		const ver = typeof m.ver === "string" && /^[0-9.]{0,20}$/.test(m.ver) ? m.ver : "";
-		return this.withNames({ id: m.id, ts: m.ts, ver, mode: m.mode, status: "done", result, me, op, rounds, fav: m.fav === true }, m);
+		return this.withPlayers({ id: m.id, ts: m.ts, ver, mode: m.mode, status: "done", result, me, op, rounds, fav: m.fav === true }, m);
 	},
 
-	// Player names, cleaned like a received one; each left out if there's none
-	withNames(out, from) {
-		for (const k of ["meName", "opName"]) {
-			const name = PlayerName.clean(from[k]);
-			if (name)
-				out[k] = name;
+	// Player names and portraits, cleaned like received ones; each left out if there's none
+	withPlayers(out, from) {
+		const clean = { meName: PlayerName, opName: PlayerName, mePic: PlayerPic, opPic: PlayerPic };
+		for (const k in clean) {
+			const v = clean[k].clean(from[k]);
+			if (v)
+				out[k] = v;
 		}
 		return out;
 	},
@@ -454,7 +458,7 @@ const HistoryValidate = {
 		}
 		if (!r.sums.every(h => typeof h === "string" && /^[0-9a-f]{1,8}$/.test(h)))
 			return null;
-		return this.withNames({ id: r.id, v: 1, rules: r.rules, seed: r.seed, online: r.online, localRole: r.localRole, aiRole: r.aiRole, decks, log, sums: r.sums.slice() }, r);
+		return this.withPlayers({ id: r.id, v: 1, rules: r.rules, seed: r.seed, online: r.online, localRole: r.localRole, aiRole: r.aiRole, decks, log, sums: r.sums.slice() }, r);
 	},
 };
 

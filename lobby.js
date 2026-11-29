@@ -37,6 +37,9 @@ class Lobby {
 		this.peerChatQuick = false; // opponent's chat settings
 		this.peerChatText = false;
 		this.peerName = ""; // the opponent's own name, "" if they gave none
+		this.peerPic = ""; // the opponent's portrait id, "" if they picked none
+		this.sentName = ""; // our name and portrait as the opponent got them
+		this.sentPic = "";
 		this.sentChat = null; // our settings as the opponent last heard them
 		this.sentDeck = null; // our deck as the opponent last got it
 		this.issuedSeeds = new Set(); // every seed offered since the last match started
@@ -295,6 +298,7 @@ class Lobby {
 		this.peerChatQuick = false;
 		this.peerChatText = false;
 		this.peerName = "";
+		this.peerPic = "";
 		this.sentChat = null;
 		Net.onMessage = m => this.routeLobby(m);
 		this.elem.classList.add("hide");
@@ -335,6 +339,7 @@ class Lobby {
 				this.peerChatQuick = m.chatQuick === true;
 				this.peerChatText = m.chatText === true;
 				this.peerName = PlayerName.clean(m.name);
+				this.peerPic = PlayerPic.clean(m.pic);
 				this.syncChatState();
 				this.remoteReady = true;
 				this.remoteCustomizing = false;
@@ -385,15 +390,18 @@ class Lobby {
 	}
 
 	// chat: 1 = we understand chat messages; chatQuick/chatText = our settings;
-	// afk: 1 = we answer AFK pass requests; name: ours, left out if we have none
+	// afk: 1 = we answer AFK pass requests; name, pic: ours, left out if we have none
 	sendReady() {
 		this.sentChat = { quick: Settings.quickChat.isEnabled(), text: Settings.textChat.isEnabled() };
-		// Played as sent: another tab can change the deck builder while we wait
+		// Played as sent: another tab can change the deck builder, name or portrait while we wait
 		this.sentDeck = JSON.parse(dm.deckToJSON());
+		this.sentName = PlayerName.own();
+		this.sentPic = PlayerPic.own();
 		const m = { t: "lobby-ready", deck: this.sentDeck, chat: 1, afk: 1, chatQuick: this.sentChat.quick, chatText: this.sentChat.text };
-		const name = PlayerName.own();
-		if (name)
-			m.name = name;
+		if (this.sentName)
+			m.name = this.sentName;
+		if (this.sentPic)
+			m.pic = this.sentPic;
 		Net.send(m);
 	}
 
@@ -596,7 +604,8 @@ class Lobby {
 
 // Optional player names, set on the vs Player screen. Kept in this browser and
 // sent to the opponent with lobby-ready; the server only passes them on. No
-// name shows as "You" or "Opponent", and the opponent's name can be switched off.
+// name shows as "You" or "Opponent", and the opponent's name (and portrait) can
+// be switched off.
 var PlayerName = {
 	MAX_CHARS: 24,
 
@@ -639,6 +648,102 @@ var PlayerName = {
 	},
 };
 PlayerName.init();
+
+// Optional portraits cut from card art, picked on the vs Player screen. Only
+// the id goes to the opponent (lobby-ready), and an id not in the list is no
+// portrait, so no file path is ever built from what they sent. Hidden along
+// with their name, so a portrait can't give away who they are either.
+var PlayerPic = {
+	// id: the card the portrait is cut from, which also names it
+	LIST: {
+		geralt: "neutral_geralt", ciri: "neutral_ciri", yennefer: "neutral_yennefer", triss: "neutral_triss",
+		vesemir: "neutral_vesemir", dandelion: "neutral_dandelion", zoltan: "neutral_zoltan", regis: "neutral_emiel",
+		foltest: "realms_foltest_silver", roche: "realms_vernon", dijkstra: "realms_dijkstra", philippa: "realms_philippa",
+		emhyr: "nilfgaard_emhyr_gold", letho: "nilfgaard_letho", cahir: "nilfgaard_cahir",
+		francesca: "scoiatael_francesca_gold", iorveth: "scoiatael_iorveth", saskia: "scoiatael_saskia",
+		eredin: "monsters_eredin_copper", imlerith: "monsters_imlerith",
+		crach: "skellige_crach_an_craite", cerys: "skellige_cerys", ermion: "skellige_ermion",
+		roach: "neutral_roach",
+	},
+
+	init() {
+		this.button = document.getElementById("player-pic");
+		this.modal = document.getElementById("pic-modal");
+		this.grid = this.modal.querySelector(".pic-grid");
+		for (const id of ["", ...Object.keys(this.LIST)]) {
+			const cell = document.createElement("button");
+			cell.type = "button";
+			cell.className = "pic-cell";
+			cell.dataset.pic = id;
+			cell.style.backgroundImage = id ? this.url(id) : "url('img/icons/profile.png')";
+			cell.setAttribute("data-title", this.title(id));
+			cell.setAttribute("aria-label", this.title(id));
+			cell.addEventListener("click", () => this.pick(id));
+			this.grid.append(cell);
+		}
+		this.button.addEventListener("click", () => this.open());
+		this.modal.querySelector(".fb-close").addEventListener("click", () => this.close());
+		this.modal.addEventListener("click", e => { if (e.target === this.modal) this.close(); });
+		document.addEventListener("keydown", e => { if (e.key === "Escape" && !this.modal.classList.contains("hide")) this.close(); });
+		this.sync();
+	},
+
+	clean(id) {
+		return typeof id === "string" && Object.hasOwn(this.LIST, id) ? id : "";
+	},
+
+	own() {
+		return this.clean(Settings.playerPic.get());
+	},
+
+	// Only for ids that passed clean()
+	url(id) {
+		return "url('img/portraits/" + id + ".jpg')";
+	},
+
+	// The opponent's portrait, if names are shown
+	shown(id) {
+		return Settings.showOpponentName.isEnabled() ? this.clean(id) : "";
+	},
+
+	title(id) {
+		if (!id)
+			return I18N.t("lobby.picNone");
+		const key = "lobby.picNames." + id;
+		if (I18N.t(key) !== key)
+			return I18N.t(key);
+		const card = card_dict.find(c => c.deck + "_" + c.filename === this.LIST[id]);
+		return card ? I18N.card(card.name) : id;
+	},
+
+	open() {
+		this.sync();
+		this.modal.classList.remove("hide");
+		(this.grid.querySelector(".pic-cell.on") || this.grid.firstElementChild).focus();
+	},
+
+	close() {
+		this.modal.classList.add("hide");
+		this.button.focus();
+	},
+
+	pick(id) {
+		Settings.playerPic.set(id);
+		this.sync();
+		this.close();
+	},
+
+	// The button and the grid show what's saved: another tab may have changed it
+	sync() {
+		const own = this.own();
+		this.button.style.backgroundImage = own ? this.url(own) : "";
+		this.button.classList.toggle("has-pic", !!own);
+		this.button.setAttribute("aria-label", I18N.t("lobby.picChoose") + ": " + this.title(own));
+		for (const cell of this.grid.children)
+			cell.classList.toggle("on", cell.dataset.pic === own);
+	},
+};
+PlayerPic.init();
 
 // Match found: sound, desktop notification and, while the player is away, a
 // flashing tab.

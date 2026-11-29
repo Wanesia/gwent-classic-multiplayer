@@ -28,7 +28,10 @@ I18N.register("ru", {
 		joinButton: "Присоединиться",
 		nameLabel: "Ваше имя",
 		namePlaceholder: "Необязательно",
-		showOpponentName: "Показывать имя соперника",
+		showOpponentName: "Показывать имя и портрет соперника",
+		picChoose: "Выберите портрет",
+		picNone: "Без портрета",
+		picNames: { foltest: "Фольтест", emhyr: "Эмгыр вар Эмрейс", francesca: "Францеска Финдабаир", eredin: "Эредин", ermion: "Мышовур", saskia: "Саския" },
 		// dynamic (lobby.js)
 		vsComputer: "против компьютера",
 		connecting: "Подключение к серверу",

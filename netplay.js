@@ -7,7 +7,7 @@
 // messages and replays them through the same code paths the UI uses.
 //
 // Wire messages (perspective-neutral; players/rows referenced as host/guest):
-//   {t:"lobby-ready", deck, chat, chatQuick, chatText} ready-up (lobby.js)
+//   {t:"lobby-ready", deck, chat, chatQuick, chatText, afk, name?, pic?} ready-up (lobby.js)
 //   {t:"lobby-unready"}
 //   {t:"lobby-start", seed} {t:"lobby-start-ack"}      host-driven match start
 //   {t:"pick", i} {t:"pickEnd"}                        any synced carousel
@@ -277,8 +277,10 @@ class MPSession {
 			return;
 		}
 		GameRNG.reset(seed);
-		player_me = new Player(0, PlayerName.mine(), meDeck);
+		player_me = new Player(0, PlayerName.mine(lobby.sentName), meDeck);
 		player_op = new Player(1, PlayerName.label(lobby.peerName), opDeck, true);
+		player_me.setPic(lobby.sentPic);
+		player_op.setPic(PlayerPic.shown(lobby.peerPic));
 		dm.elem.classList.add("hide");
 		game.startGame();
 	}

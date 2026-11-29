@@ -117,6 +117,10 @@ const Replay = {
 		const names = rec.online ? [PlayerName.mine(rec.meName), PlayerName.label(rec.opName)] : [I18N.t("game.player1"), I18N.t("game.player2")];
 		player_me = new Player(0, names[0], decks[rec.localRole]);
 		player_op = new Player(1, names[1], decks[opRole], rec.aiRole !== opRole);
+		if (rec.online) {
+			player_me.setPic(PlayerPic.clean(rec.mePic));
+			player_op.setPic(PlayerPic.shown(rec.opPic));
+		}
 		player_me.controller = new ControllerRemote(player_me);
 		dm.elem.classList.add("hide");
 		game.endScreen.classList.add("hide");

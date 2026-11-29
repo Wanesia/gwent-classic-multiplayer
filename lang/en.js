@@ -28,7 +28,11 @@ I18N.register("en", {
 		joinButton: "Join Game",
 		nameLabel: "Your name",
 		namePlaceholder: "Optional",
-		showOpponentName: "Show your opponent's name",
+		showOpponentName: "Show your opponent's name and portrait",
+		picChoose: "Choose a portrait",
+		picNone: "No portrait",
+		// portrait labels that differ from the card name: shorter, or the name players know
+		picNames: { foltest: "Foltest", emhyr: "Emhyr var Emreis", francesca: "Francesca Findabair", eredin: "Eredin", ermion: "Mousesack", saskia: "Saskia" },
 		// dynamic (lobby.js)
 		vsComputer: "vs Computer",
 		connecting: "Connecting to server",

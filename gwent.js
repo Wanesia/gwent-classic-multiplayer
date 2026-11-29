@@ -505,9 +505,17 @@ class Player {
 		document.getElementById("name-" + this.tag).textContent = name; // can be the opponent's own name
 
 		document.getElementById("deck-name-" +this.tag).innerHTML = I18N.faction(deck.faction, "name", factions[deck.faction].name);
-		document.getElementById("stats-" + this.tag).getElementsByClassName("profile-img")[0].children[0].children[0];
 		let x = document.querySelector("#stats-" +this.tag+ " .profile-img > div > div");
 		x.style.backgroundImage = iconURL("deck_shield_" + deck.faction);
+		this.setPic(""); // the slot is shared by every match: online ones set theirs after
+	}
+
+	// A portrait (a PlayerPic id) in place of the silhouette, or "" for none
+	setPic(pic) {
+		this.pic = pic;
+		const elem = document.querySelector("#stats-" + this.tag + " .profile-img");
+		elem.classList.toggle("has-pic", !!pic);
+		elem.style.setProperty("--pic", pic ? PlayerPic.url(pic) : "none");
 	}
 	
 	// Sets default values
@@ -4122,7 +4130,8 @@ class Settings
 	static quickChat = new ToggleOption("gc-quick-chat", true);
 	static textChat = new ToggleOption("gc-text-chat", true);
 	static playerName = new SavedString("gc-player-name", ""); // sent to online opponents, blank for none
-	static showOpponentName = new ToggleOption("gc-show-opponent-name", true);
+	static playerPic = new SavedString("gc-player-pic", ""); // a PlayerPic id, blank for none
+	static showOpponentName = new ToggleOption("gc-show-opponent-name", true); // and their portrait
 	static lastFaction = new SavedString("gc-last-faction", "realms"); 
 	static realmsDeck = new SavedDeck("gc-deck-realms", premade_deck[0], "realms");
 	static nilfgaardDeck = new SavedDeck("gc-deck-nilfgaard", premade_deck[2], "nilfgaard");
