@@ -3630,7 +3630,9 @@ class DeckMaker {
 		{
 			op_deck = JSON.parse( premade_deck[randomInt(Object.keys(premade_deck).length)] );
 			op_deck.cards = op_deck.cards.map(c => ({index:c[0], count:c[1]}) );
-			const leaders = card_dict.filter(c => c.row === "leader" && c.deck === op_deck.faction);
+			// Leaders that play a card from the deck only come with decks holding it
+			const names = op_deck.cards.map(c => card_dict[c.index].name);
+			const leaders = card_dict.filter(c => c.row === "leader" && c.deck === op_deck.faction && (!ability_dict[c.ability].needs || names.includes(ability_dict[c.ability].needs)));
 			op_deck.leader = leaders[randomInt(leaders.length)];
 		}
 		else

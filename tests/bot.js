@@ -25,8 +25,8 @@ function installBot(page, seed) {
 						c.select(new Event('click'));
 					}
 				} else if (game.placedEffectsActive && ui.previewCard) {
-					// forced row choice (agile medic revive, Skellige round 3)
-					const rows = board.row.filter(r => r.elem.classList.contains('row-selectable'));
+					// forced row choice (agile medic revive, Skellige round 3, Harald's Mardroeme in the special slot)
+					const rows = board.row.filter(r => r.elem.classList.contains('row-selectable') || r.elem_special.classList.contains('row-selectable'));
 					if (rows.length) ui.selectRow(rows[rand(rows.length)]);
 				} else if (game.currPlayer === player_me && player_me.awaitingAction && !document.getElementsByTagName('main')[0].classList.contains('noclick')) {
 					const hand = player_me.hand.cards;

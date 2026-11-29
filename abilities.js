@@ -547,6 +547,7 @@ var ability_dict = {
 	},
 	harald_an_craite: {
 		description: "Pick a Mardroeme card from your deck and play it instantly.",
+		needs: "Mardroeme",
 		// The Mardroeme needs a row whose special slot is still free
 		usable: card => card.holder.deck.findCard(c => c.name === "Mardroeme") !== undefined && board.playerRows(card.holder).some(r => r.special === null),
 		activated: async card => {
@@ -558,8 +559,10 @@ var ability_dict = {
 				row = ability_dict["harald_an_craite"].helper(card).row ?? rows[0];
 			else if (rows.length === 1)
 				row = rows[0];
-			else // both clients fall back to the same row if the choice is cancelled
+			else { // both clients fall back to the same row if the choice is cancelled
+				Carousel.curr?.cancel();
 				row = await ui.waitForRowSelection(mardroeme, card.holder) ?? rows[0];
+			}
 			await board.moveTo(mardroeme, row, deck);
 		},
 		weight: card => ability_dict["harald_an_craite"].helper(card).weight,
@@ -609,6 +612,7 @@ var ability_dict = {
 	},
 	eist_tuirseach: {
 		description: "Pick a Skellige Storm card from your deck and play it instantly.",
+		needs: "Skellige Storm",
 		usable: card => card.holder.deck.findCard(c => c.name === "Skellige Storm") !== undefined,
 		activated: async card => await card.holder.deck.findCard(c => c.name === "Skellige Storm").autoplay(card.holder.deck),
 		// Skellige Storm is Torrential Rain and Impenetrable Fog at once
