@@ -649,6 +649,10 @@ html {
     /* Above the end screen, chat and replay bar: a notice like "opponent
        disconnected" can arrive while the results are showing */
     z-index: 1100;
+    /* Clickable even while the board under it is locked (main.noclick): a
+       notice can open while the game is still settling, e.g. the opponent
+       leaving during the redraw */
+    pointer-events: auto;
     /* background-image: url(img/boardtest10.png); */
     /* background-size: contain; */
 }

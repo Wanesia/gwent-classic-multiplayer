@@ -203,8 +203,43 @@ async function waitFor(page, fn, label, timeout = 30000) {
 	assert(await A.evaluate(() => !lobby.leaveAfterNotice && !lobby.inMultiplayer && !document.getElementById('deck-customization').classList.contains('mp-locked')), 'leaving after the notice ends the online session');
 	assert(await A.evaluate(() => !game.viewingBoard && document.getElementById('exit-game').dataset.title === 'Exit game'), 'leaving resets the board view');
 
+	// --- the guest finishes the redraw and leaves while the host still redraws ---
+	// Closing the redraw locks the board (main.noclick) after the notice opened;
+	// the notice must stay clickable anyway
+	const C = await (await browser.newContext()).newPage(); // second guest
+	errors.C = [];
+	watch(C, 'C');
+	await C.goto(URL);
+	await C.waitForFunction(() => typeof lobby !== 'undefined');
+	await A.click('#split-player');
+	await A.click('#lobby-create-button');
+	await waitFor(A, () => /^[2-9A-Z]{5}$/.test(document.getElementById('room-code').textContent), 'host got a second room code');
+	const code2 = await A.textContent('#room-code');
+	await C.click('#split-player');
+	await C.click('#lobby-join-button');
+	await C.fill('#join-code', code2);
+	await waitFor(A, () => lobby.inMultiplayer, 'host in deck setup again');
+	await waitFor(C, () => lobby.inMultiplayer && document.getElementById('start-game').textContent.trim() === 'Ready', 'second guest in deck setup');
+	await A.evaluate(() => document.getElementById('start-game').click());
+	await waitFor(C, () => lobby.remoteReady, 'second guest sees host ready');
+	await C.evaluate(() => document.getElementById('start-game').click());
+	await waitFor(A, () => mp.active && Carousel.curr, 'host redraw open again');
+	await waitFor(C, () => mp.active && Carousel.curr, 'second guest redraw open');
+	await C.evaluate(() => Carousel.curr.cancel());
+	await C.close();
+	await waitFor(A, () => !document.getElementById('popup').classList.contains('hide'), 'host sees the disconnect popup during the redraw');
+	await A.evaluate(() => Carousel.curr && Carousel.curr.cancel());
+	await new Promise(r => setTimeout(r, 500));
+	assert(await A.evaluate(() => {
+		const b = document.querySelector('#popup button'), r = b.getBoundingClientRect();
+		return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === b;
+	}), 'the notice can be clicked after closing the redraw');
+	await A.click('#popup > div > div > button:first-child', { timeout: 5000 }).catch(() => {});
+	await waitFor(A, () => !document.getElementById('lobby').classList.contains('hide'), 'host back on the menu from the notice', 5000);
+
 	assert(errors.A.length === 0, 'no js errors on host' + (errors.A.length ? ': ' + errors.A.join(' | ') : ''));
 	assert(errors.B.length === 0, 'no js errors on guest' + (errors.B.length ? ': ' + errors.B.join(' | ') : ''));
+	assert(errors.C.length === 0, 'no js errors on the second guest' + (errors.C.length ? ': ' + errors.C.join(' | ') : ''));
 
 	await browser.close();
 	console.log(failed ? 'RESULT: FAILED' : 'RESULT: ALL PASS');
