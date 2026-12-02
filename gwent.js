@@ -502,7 +502,7 @@ class Player {
 		this.reset();
 		
 		this.name = name;
-		document.getElementById("name-" + this.tag).textContent = name; // can be the opponent's own name
+		document.querySelector("#name-" + this.tag + " > span").textContent = name; // can be the opponent's own name
 
 		document.getElementById("deck-name-" +this.tag).innerHTML = I18N.faction(deck.faction, "name", factions[deck.faction].name);
 		let x = document.querySelector("#stats-" +this.tag+ " .profile-img > div > div");

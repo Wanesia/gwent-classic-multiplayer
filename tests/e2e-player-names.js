@@ -72,8 +72,8 @@ async function startMatch(A, B) {
 		&& await A.evaluate(() => Settings.playerName.get()) === saved, 'leaving the field saves the name cleaned (' + await A.evaluate(() => Settings.playerName.get()) + ')');
 	await A.reload(); await ready(A);
 	assert(await A.evaluate(() => document.getElementById('player-name').value) === saved, 'the name survives a reload');
-	assert(await A.evaluate(() => PlayerName.clean('a'.repeat(50)).length === 24 && PlayerName.clean(42) === '' && PlayerName.clean('   ') === ''),
-		'names are cut to 24 characters, non-strings and blanks are no name');
+	assert(await A.evaluate(() => PlayerName.clean('a'.repeat(50)).length === 32 && PlayerName.clean(42) === '' && PlayerName.clean('   ') === ''),
+		'names are cut to 32 characters, non-strings and blanks are no name');
 
 	// --- a match: the guest has no name ---
 	await startMatch(A, B);
@@ -82,6 +82,17 @@ async function startMatch(A, B) {
 	assert(await A.evaluate(() => lobby.peerName) === '' && await opName(A) === 'Opponent', 'no name shows as "Opponent"');
 	assert(await myName(A) === saved, 'your own side shows your name');
 	assert(await myName(B) === 'You', 'without a name your own side says "You"');
+	// a name too long for the board is cut with "…", and shown in full on hover
+	await waitFor(B, () => game.roundCount === 1 && game.currPlayer, 'guest round 1 started');
+	const hoverTitle = async name => {
+		await B.evaluate(n => { document.querySelector('#name-op > span').textContent = n; }, name);
+		await B.mouse.move(5, 5);
+		await B.hover('#name-op');
+		return B.evaluate(() => document.getElementById('name-op').getAttribute('data-title'));
+	};
+	assert(await hoverTitle('Cirilla Fionna Ellen Riannon') === 'Cirilla Fionna Ellen Riannon', 'a name cut on the board shows in full on hover');
+	assert(await hoverTitle('Geralt') === null, 'a name that fits has no hover title');
+	await B.evaluate(n => { document.querySelector('#name-op > span').textContent = n; }, saved);
 
 	// the chat log labels both players' lines with their names
 	await A.click('#chat-input');
@@ -169,7 +180,7 @@ async function startMatch(A, B) {
 		const old = HistoryValidate.summary(m);
 		return { me: ok && ok.meName, op: ok && ok.opName, none: none && ('opName' in none || 'meName' in none), old: old && ('opName' in old || 'meName' in old) };
 	});
-	assert(cleaned.op === 'Yen nefer xxxxxxxxxxxxxx' &&cleaned.me === '<i>Me</i>', 'imported names are cleaned and cut (' + cleaned.me + ' / ' + cleaned.op + ')');
+	assert(cleaned.op === 'Yen nefer xxxxxxxxxxxxxxxxxxxxxx' &&cleaned.me === '<i>Me</i>', 'imported names are cleaned and cut (' + cleaned.me + ' / ' + cleaned.op + ')');
 	assert(cleaned.none === false && cleaned.old === false, 'bad or missing imported names are left out');
 
 	assert(errors.length === 0, 'no page errors' + (errors.length ? ':\n  ' + errors.join('\n  ') : ''));

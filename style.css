@@ -1269,13 +1269,19 @@ main { background-image: url('img/boardtest8.png'); }
 	width:41.5%;
 	height: 20%;
 	margin-bottom: -6%;
-	overflow: hidden;
 	white-space: nowrap;
-	text-overflow: ellipsis; /* a long opponent name */
 	font-size: 1.1vw;
 	font-weight: bold;
-	
+	/* Hoverable even while the board is locked: a cut name shows in full */
+	pointer-events: auto;
+
 	/*font-family: Arial Narrow, sans-serif;*/
+}
+/* The text is cut, not the box, so the hover title isn't cut with it */
+.name > span {
+	display: block;
+	overflow: hidden;
+	text-overflow: ellipsis; /* a long opponent name */
 }
 
 #name-me {

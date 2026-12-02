@@ -607,7 +607,7 @@ class Lobby {
 // name shows as "You" or "Opponent", and the opponent's name (and portrait) can
 // be switched off.
 var PlayerName = {
-	MAX_CHARS: 24,
+	MAX_CHARS: 32,
 
 	init() {
 		this.input = document.getElementById("player-name");
@@ -626,6 +626,15 @@ var PlayerName = {
 		this.showBox = document.getElementById("show-opponent-name");
 		this.showBox.checked = Settings.showOpponentName.isEnabled();
 		this.showBox.addEventListener("change", () => Settings.showOpponentName.setEnabled(this.showBox.checked));
+		// A name cut short on the board shows in full on hover
+		for (const box of document.querySelectorAll("#name-me, #name-op"))
+			box.addEventListener("mouseenter", () => {
+				const text = box.firstElementChild;
+				if (text.scrollWidth > text.clientWidth)
+					box.setAttribute("data-title", text.textContent);
+				else
+					box.removeAttribute("data-title");
+			});
 	},
 
 	// Same rules as chat text: the name comes from the other player
