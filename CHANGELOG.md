@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.5.0 (2026-12-02)
+
+Three new Skellige leaders, and a name and portrait your opponent sees in online matches.
+
+### New leaders
+Skellige gets three more leaders, taken from the physical Gwent card game, to make the faction more interesting and playable.
+
+- **Harald an Craite – The Cripple:** pick a Mardroeme card from your deck and play it instantly.
+- **Arnjolf – The Patricide:** choose a unit with Tight Bond on your side of the board and play one more copy of it from your deck instantly.
+- **Eist Tuirseach – King of Cintra:** pick a Skellige Storm card from your deck and play it instantly.
+
+### Online play
+- **Pick your name:** enter a name on the **vs Player** screen, up to 32 characters. Your opponent sees it on the board and in the chat log. It's optional: without one, you show up as "Opponent".
+- **Portraits:** pick one of 24 Witcher characters next to the name field. Your opponent sees it on the board in place of the silhouette.
+- **Hide your opponent's:** untick *Show your opponent's name and portrait* to see every opponent as "Opponent", with no portrait. Your own name and portrait are still sent.
+
+### Fixes
+- **Opponent left during the redraw:** if your opponent left right after redrawing cards, the "Return to Menu" button on the notice couldn't be clicked and you had to reload the page. It works now. And if they left before finishing their redraw, "Waiting for your opponent to redraw…" no longer stays on screen, on the menu too.
+- **Deck builder:** on 16:10 screens the background now reaches the bottom of the screen.
+
+### Privacy
+- **Names and portraits:** only sent if you set them, and only to your opponent. The server passes them on without storing them. Your browser keeps them, and so does your opponent's match history.
+
 ## 1.4.1 (2026-11-13)
 
 More reliable music.
