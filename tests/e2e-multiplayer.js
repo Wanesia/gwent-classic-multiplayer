@@ -237,9 +237,42 @@ async function waitFor(page, fn, label, timeout = 30000) {
 	await A.click('#popup > div > div > button:first-child', { timeout: 5000 }).catch(() => {});
 	await waitFor(A, () => !document.getElementById('lobby').classList.contains('hide'), 'host back on the menu from the notice', 5000);
 
+	// --- the host is done redrawing, the guest leaves before finishing ---
+	// "Waiting for your opponent to redraw" must not outlive the match
+	const D = await (await browser.newContext()).newPage(); // third guest
+	errors.D = [];
+	watch(D, 'D');
+	await D.goto(URL);
+	await D.waitForFunction(() => typeof lobby !== 'undefined');
+	await A.click('#split-player');
+	await A.click('#lobby-create-button');
+	await waitFor(A, () => /^[2-9A-Z]{5}$/.test(document.getElementById('room-code').textContent), 'host got a third room code');
+	const code3 = await A.textContent('#room-code');
+	await D.click('#split-player');
+	await D.click('#lobby-join-button');
+	await D.fill('#join-code', code3);
+	await waitFor(A, () => lobby.inMultiplayer, 'host in deck setup a third time');
+	await waitFor(D, () => lobby.inMultiplayer && document.getElementById('start-game').textContent.trim() === 'Ready', 'third guest in deck setup');
+	await A.evaluate(() => document.getElementById('start-game').click());
+	await waitFor(D, () => lobby.remoteReady, 'third guest sees host ready');
+	await D.evaluate(() => document.getElementById('start-game').click());
+	await waitFor(A, () => mp.active && Carousel.curr, 'host redraw open a third time');
+	await waitFor(D, () => mp.active && Carousel.curr, 'third guest redraw open');
+	await A.evaluate(() => Carousel.curr.cancel());
+	await waitFor(A, () => ui.notif_elem.children[0].id === 'notif-op-redraw' && getComputedStyle(ui.notif_elem).display !== 'none', 'host told the opponent is still redrawing');
+	await D.close();
+	await waitFor(A, () => !document.getElementById('popup').classList.contains('hide'), 'host sees the disconnect popup while waiting');
+	await new Promise(r => setTimeout(r, 500));
+	const notifShown = () => A.evaluate(() => getComputedStyle(ui.notif_elem).display !== 'none' && getComputedStyle(ui.notif_elem).opacity !== '0');
+	assert(!(await notifShown()), 'the waiting notice goes when the opponent leaves');
+	await A.click('#popup > div > div > button:first-child');
+	await waitFor(A, () => !document.getElementById('lobby').classList.contains('hide'), 'host back on the menu again');
+	assert(!(await notifShown()), 'and isn\'t left on the menu');
+
 	assert(errors.A.length === 0, 'no js errors on host' + (errors.A.length ? ': ' + errors.A.join(' | ') : ''));
 	assert(errors.B.length === 0, 'no js errors on guest' + (errors.B.length ? ': ' + errors.B.join(' | ') : ''));
 	assert(errors.C.length === 0, 'no js errors on the second guest' + (errors.C.length ? ': ' + errors.C.join(' | ') : ''));
+	assert(errors.D.length === 0, 'no js errors on the third guest' + (errors.D.length ? ': ' + errors.D.join(' | ') : ''));
 
 	await browser.close();
 	console.log(failed ? 'RESULT: FAILED' : 'RESULT: ALL PASS');

@@ -1746,7 +1746,8 @@ class Game {
 						ui.enablePlayer(false); // no acting while the opponent finishes
 						// We are done but the opponent still is: tell the player why
 						// the game appears to pause instead of leaving a blank board.
-						if (!opRedrawDone && !mp.replay)
+						// Not in a replay, nor once the opponent has left.
+						if (!opRedrawDone && mp.active)
 							ui.showNotification("op-redraw");
 					}),
 				ui.queueSyncedCarousel(player_op, player_op.hand, 2, async (c, i) => {

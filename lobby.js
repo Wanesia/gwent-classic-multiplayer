@@ -556,6 +556,9 @@ class Lobby {
 		this.inMultiplayer = false;
 		mp.deactivate();
 		Net.leave();
+		// A notice waiting on the opponent (e.g. "waiting for your opponent to
+		// redraw") would never be taken down: the game stops waiting for them
+		ui.hideNotification();
 		AudioManager.playSFX("warning");
 		const toMenu = () => {
 			if (game.state !== GameState.CUSTOMIZE)
