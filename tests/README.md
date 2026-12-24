@@ -25,6 +25,7 @@ node e2e-deck-filters.js                             # deck builder filter tabs:
 node e2e-deck-tabs.js                                # the game in several tabs: a deck saved in one reaches the others (also from the back/forward cache), online stays in sync
 node e2e-muster.js                                   # muster: called cards highlighted, fly from their own slot, one at a time
 node e2e-redraw.js                                   # redraw: cards sent back go under the deck, can't come straight back
+node e2e-inspect.js                                  # discards, leaders, rows and hand can be looked at on the opponent's turn, without affecting the game
 node e2e-multiplayer.js                              # full online match, checksums, disconnect
 node e2e-maintenance.js                              # restart notice (make maintenance): players in a room, on the menu and in the deck builder see the countdown and our message, cancel, removed on restart (own relay on :8767)
 node e2e-presence.js                                 # who's around: online count and "someone is looking for an opponent" on the menu, click pairs at once
