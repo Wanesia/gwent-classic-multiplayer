@@ -701,7 +701,7 @@ class Player {
 		
 		if (this.id === 0 && this.leader.activated.length > 0){
 			this.elem_leader.addEventListener("click",
-				async () => await ui.viewCard(this.leader, !this.canUseLeader() ? undefined : async () => {
+				async () => await ui.viewCard(this.leader, ui.isLocked() || game.state === GameState.END_SCREEN || !this.canUseLeader() ? undefined : async () => {
 					if (!this.canUseLeader() || !this.takeAction())
 						return;
 					AudioManager.playSFX('open');
@@ -887,7 +887,7 @@ class Grave extends CardContainer {
 		super(elem)
 		// Assigned, not added: each game creates a new Grave on the same element,
 		// and an added listener would keep opening previous games' graves
-		elem.onclick = () => ui.viewCardsInContainer(this);
+		elem.onclick = () => ui.inspect(this.cards);
 	}
 	
 	// Override
@@ -1999,9 +1999,9 @@ class Game {
 			endScreen.children[0].classList.add("end-lose");
 		}
 		
-		// Nobody's turn any more. Card viewers on the kept board would otherwise
-		// treat the last opponent's turn as theirs and not open.
+		// Nobody's turn any more
 		this.currPlayer = null;
+		ui.closeInspection();
 		fadeIn(endScreen, 300);
 		ui.enablePlayer(true);
 		this.setState(GameState.END_SCREEN);
@@ -2090,7 +2090,7 @@ class Game {
 	
 	// Whether the local player should currently be able to click the board
 	playerCanAct() {
-		return (this.currPlayer === player_me && player_me.awaitingAction) || !!Carousel.curr || this.placedEffectsActive;
+		return (this.currPlayer === player_me && player_me.awaitingAction) || (!!Carousel.curr && !Carousel.curr.bInspect) || this.placedEffectsActive;
 	}
 	
 	// Returns the client to the deck customization screen
@@ -2438,6 +2438,14 @@ class UI {
 	enablePlayer(enable){
 		let main = document.getElementsByTagName("main")[0].classList;
 		if (enable) main.remove("noclick"); else main.add("noclick");
+		// On the opponent's turn cards can still be looked at (style.css). Not in a
+		// replay, whose controls use the same keys as the card viewer.
+		main.toggle("can-inspect", !enable && game.currPlayer === player_op && !mp.replay);
+	}
+
+	// Whether the board takes no actions, e.g. on the opponent's turn
+	isLocked() {
+		return document.getElementsByTagName("main")[0].classList.contains("noclick");
 	}
 	
 	toggleNotifications() {
@@ -2468,9 +2476,9 @@ class UI {
 	
 	// Called when the player selects a selectable card
 	async selectCard(card) {
-		// After the match the hand can only be looked at; a placing preview
-		// would highlight rows the card can no longer be played to
-		if (game.state === GameState.END_SCREEN)
+		// After the match and on the opponent's turn the hand can only be looked
+		// at; a placing preview would highlight rows the card can't be played to
+		if (game.state === GameState.END_SCREEN || this.isLocked())
 			return this.viewCard(card);
 		let row = this.lastRow;
 		let pCard = this.previewCard;
@@ -2493,6 +2501,8 @@ class UI {
 	
 	// Called when the player selects a selectable CardContainer
 	async selectRow(row){
+		if (this.isLocked())
+			return this.inspect(row.cards);
 		EventManager.rowSelected.dispatch(row, player_me);
 		if (game.placedEffectsActive)
 		{
@@ -2500,7 +2510,7 @@ class UI {
 		}
 		this.lastRow = row;
 		if (this.previewCard === null) {
-			await ui.viewCardsInContainer(row);
+			this.inspect(row.cards);
 			return;
 		}
 		if (this.previewCard.name === "Decoy")
@@ -2634,11 +2644,29 @@ class UI {
 	async viewCard(card, action) {
 		if (card === null)
 			return;
+		if (!action)
+			return this.inspect([card]);
 		let container = new CardContainer();
 		container.cards.push(card);
 		await this.viewCardsInContainer(container, action);
 	}
 	
+	// Shows cards without pausing the game, so it also works on the opponent's
+	// turn. Works on a copy: later changes on the board don't show.
+	inspect(cards) {
+		if (Carousel.curr || (mp.replay && this.isLocked()))
+			return;
+		const container = new CardContainer();
+		container.cards = cards.slice();
+		new Carousel(container, 1, () => {}, () => true, false, true, undefined, false, true).start();
+	}
+
+	// Closes a viewer opened by inspect(), before a real choice or the results
+	closeInspection() {
+		if (Carousel.curr?.bInspect)
+			Carousel.curr.exit();
+	}
+
 	// Displays a cancellable Carousel for all cards in a container
 	async viewCardsInContainer(container, action) {
 		action = action ? action : function() {return this.cancel();};
@@ -2658,6 +2686,8 @@ class UI {
 				}
 			return;
 		}
+		// A real choice must not queue behind an open viewer: the game would go on without the pick
+		this.closeInspection();
 		let carousel = new Carousel(container, count, action, predicate, bSort, bQuit, title, bRedraw);
 		if (Carousel.curr === undefined || Carousel.curr === null)
 			carousel.start();
@@ -2666,7 +2696,7 @@ class UI {
 			return;
 		}
 		const session = game.session;
-		await sleepUntil( () => (this.carousels.length === 0 && !Carousel.curr) || session !== game.session, 100);
+		await sleepUntil( () => (this.carousels.length === 0 && (!Carousel.curr || Carousel.curr.bInspect)) || session !== game.session, 100);
 		if (session !== game.session)
 			return abandon();
 	}
@@ -2814,6 +2844,7 @@ class UI {
 			}
 			return row;
 		}
+		this.closeInspection();
 		game.placedEffectsActive = true;
 		ui.setSelectable(null, false);
 		ui.showPreview(card, false);
@@ -2846,7 +2877,7 @@ class UI {
 // Clicking the middle card performs the action on that card "count" times
 // Clicking adejacent cards shifts the menu to focus on that card
 class Carousel {
-	constructor(container, count, action, predicate, bSort, bExit = false, title, bRedraw = false) {
+	constructor(container, count, action, predicate, bSort, bExit = false, title, bRedraw = false, bInspect = false) {
 		if (count <= 0 || !container || !action || container.cards.length === 0)
 			return ;
 		this.container = container;
@@ -2861,6 +2892,7 @@ class Carousel {
 		this.cancelled = false;
 		this.bRedraw = bRedraw;
 		this.totalCount = count;
+		this.bInspect = bInspect; // view only, see UI.inspect
 
 		if (!Carousel.elem) {
 			Carousel.elem = document.getElementById("carousel");
@@ -2868,7 +2900,8 @@ class Carousel {
 			Carousel.initScrollInput();
 		}
 		this.elem = Carousel.elem;
-		document.getElementsByTagName("main")[0].classList.remove("noclick");
+		if (!bInspect)
+			document.getElementsByTagName("main")[0].classList.remove("noclick");
 
 		this.elem.children[0].classList.remove("noclick");
 		this.previews = this.elem.getElementsByClassName("card-lg");
@@ -2902,8 +2935,10 @@ class Carousel {
 			this.title_elem.classList.add("hide");
 		}
 		AudioManager.playSFX('open');
+		this.elem.classList.toggle("inspecting", this.bInspect);
 		this.elem.classList.remove("hide");
-		ui.enablePlayer(true);
+		if (!this.bInspect)
+			ui.enablePlayer(true);
 	}
 	
 	// Called by the client to cycle cards displayed by n
@@ -2937,6 +2972,8 @@ class Carousel {
 	// Called by client to perform action on the middle card in focus
 	async select(event) {
 		(event || window.event).stopPropagation();
+		if (this.bInspect)
+			return this.cancel();
 		// Ignore double-clicks / repeated Enter while the previous pick's async
 		// action is still running, or after the last pick was made.
 		if (this.selecting || this.isLastSelection())
@@ -2973,7 +3010,8 @@ class Carousel {
 			AudioManager.playSFX('discard');
 			this.exit();
 		}
-		ui.enablePlayer(true);
+		if (!this.bInspect)
+			ui.enablePlayer(true);
 	}
 	
 	// Returns true if there are no more cards to view or select

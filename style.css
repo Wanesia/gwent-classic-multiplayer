@@ -2194,6 +2194,13 @@ main { background-image: url('img/boardtest8.png'); }
 	pointer-events: none;
 }
 
+/* On the opponent's turn the board is locked, but its cards can still be looked
+   at (gwent.js, UI.inspect) */
+main.noclick.can-inspect :is(.leader-box, .grave, #weather, .row-cards, .row-special, #hand-row):not(.noclick),
+main.noclick #carousel.inspecting {
+	pointer-events: auto;
+}
+
 /* --------------------- multiplayer lobby ---------------------  */
 
 #lobby {
